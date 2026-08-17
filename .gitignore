@@ -34,3 +34,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Vite / frontend build output
+node_modules/
+.next/
+dist/
+build/
+*.log
