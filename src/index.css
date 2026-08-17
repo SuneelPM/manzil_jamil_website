@@ -1,1 +1,161 @@
 @import "tailwindcss";
+
+@theme {
+  --color-ink: #14110c;
+  --color-coal: #1c1710;
+  --color-bark: #2a2216;
+  --color-umber: #3a2f1e;
+  --color-sand: #e7dcc3;
+  --color-bone: #f2eadb;
+  --color-brass: #c9a24b;
+  --color-brasslight: #e6c87e;
+  --color-olive: #7a8062;
+  --color-olivedeep: #40452f;
+  --color-smoke: #9a8f7b;
+
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-body: "Instrument Sans", "Segoe UI", sans-serif;
+  --font-accent: "Fraunces", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-ink);
+  color: var(--color-sand);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-brass);
+  color: var(--color-ink);
+}
+
+/* ---------- scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #14110c;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a2f1e;
+  border-radius: 8px;
+  border: 2px solid #14110c;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c9a24b;
+}
+
+/* ---------- custom cursor (fine pointers only) ---------- */
+@media (pointer: fine) {
+  body,
+  a,
+  button,
+  [role="button"] {
+    cursor: none;
+  }
+}
+@media (pointer: coarse) {
+  .mj-cursor {
+    display: none !important;
+  }
+}
+
+/* ---------- utilities ---------- */
+.font-display {
+  font-family: var(--font-display);
+}
+.font-accent {
+  font-family: var(--font-accent);
+}
+
+.text-outline {
+  -webkit-text-stroke: 1.5px rgba(231, 220, 195, 0.55);
+  color: transparent;
+}
+.text-outline-brass {
+  -webkit-text-stroke: 1.5px rgba(201, 162, 75, 0.85);
+  color: transparent;
+}
+
+.mask-line {
+  display: block;
+  overflow: hidden;
+}
+.mask-line > span {
+  display: block;
+  will-change: transform;
+}
+
+.noise-overlay {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 9s steps(6) infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -2%); }
+  80% { transform: translate(3%, 3%); }
+}
+
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee-x var(--marquee-speed, 26s) linear infinite;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.spin-slow {
+  animation: spin-slow 16s linear infinite;
+}
+
+@keyframes blink-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.blink-soft {
+  animation: blink-soft 2.2s ease-in-out infinite;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float-y {
+  animation: float-y 5s ease-in-out infinite;
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .spin-slow,
+  .noise-overlay,
+  .blink-soft,
+  .float-y {
+    animation: none !important;
+  }
+  .mj-cursor {
+    display: none !important;
+  }
+}
