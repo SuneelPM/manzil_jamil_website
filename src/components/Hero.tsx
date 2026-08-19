@@ -1,6 +1,12 @@
 import { useEffect, useRef } from "react";
 import { CONTACT, IMG } from "../data";
-import { gsap, prefersReducedMotion, scrambleIn, ScrollTrigger, scrollToId } from "../lib/motion";
+import {
+  gsap,
+  prefersReducedMotion,
+  scrambleIn,
+  ScrollTrigger,
+  scrollToId,
+} from "../lib/motion";
 
 export default function Hero({ active }: { active: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -15,12 +21,38 @@ export default function Hero({ active }: { active: boolean }) {
     const ctx = gsap.context(() => {
       if (prefersReducedMotion()) return;
       const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-      tl.fromTo(imgRef.current, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1.12, duration: 2.2, ease: "power2.out" }, 0)
-        .fromTo(".hero-line > span", { yPercent: 118 }, { yPercent: 0, duration: 1.15, stagger: 0.13 }, 0.35)
-        .fromTo(".hero-fade", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.1 }, 0.9);
-      scrambleIn(kickerRef.current, "MANZIL JAMIL TECHNICAL SERVICES — EST. UAE", 1.1);
+      tl.fromTo(
+        imgRef.current,
+        { opacity: 0, scale: 1.35 },
+        { opacity: 1, scale: 1.12, duration: 2.2, ease: "power2.out" },
+        0,
+      )
+        .fromTo(
+          ".hero-line > span",
+          { yPercent: 118 },
+          { yPercent: 0, duration: 1.15, stagger: 0.13 },
+          0.35,
+        )
+        .fromTo(
+          ".hero-fade",
+          { opacity: 0, y: 22 },
+          { opacity: 1, y: 0, duration: 0.8, stagger: 0.1 },
+          0.9,
+        );
+      scrambleIn(
+        kickerRef.current,
+        "MANZIL JAMIL TECHNICAL SERVICES — EST. UAE",
+        1.1,
+      );
       // slow Ken Burns breathing
-      gsap.to(imgRef.current, { scale: 1.22, duration: 26, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 2.2 });
+      gsap.to(imgRef.current, {
+        scale: 1.22,
+        duration: 26,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+        delay: 2.2,
+      });
     }, sectionRef);
     return () => ctx.revert();
   }, [active]);
@@ -32,20 +64,34 @@ export default function Hero({ active }: { active: boolean }) {
       gsap.to(imgRef.current, {
         yPercent: 18,
         ease: "none",
-        scrollTrigger: { trigger: sectionRef.current, start: "top top", end: "bottom top", scrub: true },
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
       });
       gsap.to(".hero-content", {
         yPercent: -8,
         opacity: 0.25,
         ease: "none",
-        scrollTrigger: { trigger: sectionRef.current, start: "top top", end: "bottom top", scrub: true },
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
       });
     }, sectionRef);
     return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={sectionRef} id="top" className="relative flex min-h-svh flex-col overflow-hidden">
+    <section
+      ref={sectionRef}
+      id="top"
+      className="relative flex min-h-svh flex-col overflow-hidden"
+    >
       <div className="absolute inset-0">
         <img
           ref={imgRef}
@@ -65,28 +111,30 @@ export default function Hero({ active }: { active: boolean }) {
         </span>
       </div>
 
-      <div className="hero-content relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-5 pb-10 pt-32 sm:px-8">
+      <div className="hero-content relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-4 pb-10 pt-28 sm:px-8 sm:pt-32">
         <div className="hero-fade mb-5 flex items-center gap-3">
           <span className="h-2.5 w-2.5 bg-brass" />
           <span
             ref={kickerRef}
-            className="text-[11px] font-semibold tracking-[0.32em] text-brasslight uppercase sm:text-xs"
+            className="text-[10px] font-semibold tracking-[0.18em] text-brasslight uppercase sm:text-xs sm:tracking-[0.32em]"
           >
             MANZIL JAMIL TECHNICAL SERVICES — EST. UAE
           </span>
         </div>
 
-        <h1 className="font-display text-[clamp(3.4rem,11.5vw,10.5rem)] leading-[0.9] tracking-[0.01em] text-bone uppercase">
-          <span className="hero-line mask-line">
+        <h1 className="font-display text-[clamp(2.9rem,11vw,10.5rem)] leading-[0.88] tracking-[-0.04em] text-bone uppercase">
+          <span className="hero-line mask-line block">
             <span>We build</span>
           </span>
-          <span className="hero-line mask-line">
+          <span className="hero-line mask-line block">
             <span>
-              <em className="font-accent font-medium normal-case italic text-brasslight">spaces</em>{" "}
+              <em className="font-accent font-medium normal-case italic text-brasslight">
+                spaces
+              </em>{" "}
               that
             </span>
           </span>
-          <span className="hero-line mask-line">
+          <span className="hero-line mask-line block">
             <span>
               feel like <span className="text-outline-brass">home.</span>
             </span>
@@ -95,25 +143,37 @@ export default function Hero({ active }: { active: boolean }) {
 
         <div className="hero-fade mt-9 flex flex-col gap-6 border-t border-sand/15 pt-6 md:flex-row md:items-end md:justify-between">
           <p className="max-w-md text-[15px] leading-relaxed text-sand/70">
-            <span className="font-accent italic text-brasslight">Manzil</span> means home. From villa
-            renovations to glass wardrobes and full turnkey fit-outs — we design, build and hand
-            over spaces across Dubai &amp; Abu Dhabi.
+            <span className="font-accent italic text-brasslight">Manzil</span>{" "}
+            means home. From villa renovations to glass wardrobes and full
+            turnkey fit-outs — we design, build and hand over spaces across
+            Dubai &amp; Abu Dhabi.
           </p>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href={CONTACT.whatsapp}
               target="_blank"
               rel="noreferrer"
-              className="group flex items-center gap-3 bg-brass px-7 py-3.5 text-sm font-bold tracking-wide text-ink transition-colors duration-300 hover:bg-brasslight"
+              className="group flex w-full items-center justify-center gap-3 bg-brass px-7 py-3.5 text-sm font-bold tracking-wide text-ink transition-colors duration-300 hover:bg-brasslight sm:w-auto"
             >
               Book a free site visit
-              <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" fill="none" aria-hidden="true">
-                <path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <svg
+                viewBox="0 0 24 24"
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 12h15m-6-6 6 6-6 6"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </a>
             <button
               onClick={() => scrollToId("#projects")}
-              className="border border-sand/30 px-7 py-3.5 text-sm font-semibold tracking-wide text-sand transition-colors duration-300 hover:border-brass hover:text-brasslight"
+              className="w-full border border-sand/30 px-7 py-3.5 text-sm font-semibold tracking-wide text-sand transition-colors duration-300 hover:border-brass hover:text-brasslight sm:w-auto"
             >
               See the work
             </button>
@@ -123,13 +183,18 @@ export default function Hero({ active }: { active: boolean }) {
 
       {/* bottom meta strip */}
       <div className="hero-fade relative z-10 border-t border-sand/10 bg-ink/55 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-          <span className="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.22em] text-sand/65 uppercase">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-4 py-3.5 sm:px-8">
+          <span className="flex items-center gap-2 text-[9px] font-semibold tracking-[0.18em] text-sand/65 uppercase sm:text-[11px] sm:tracking-[0.22em]">
             <span className="h-1.5 w-1.5 rounded-full bg-brass blink-soft" />
-            Dubai · Abu Dhabi — both emirates
+            Dubai · Abu Dhabi
           </span>
           <span className="hidden items-center gap-2 text-[11px] font-semibold tracking-[0.22em] text-sand/65 uppercase sm:flex">
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-brass" fill="currentColor" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              className="h-3.5 w-3.5 text-brass"
+              fill="currentColor"
+              aria-hidden="true"
+            >
               <path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2Z" />
             </svg>
             5.0 rated by homeowners

@@ -45,13 +45,26 @@ export default function Nav() {
           gsap.fromTo(
             links,
             { yPercent: 115 },
-            { yPercent: 0, duration: 0.7, stagger: 0.06, ease: "power3.out", delay: 0.1 }
+            {
+              yPercent: 0,
+              duration: 0.7,
+              stagger: 0.06,
+              ease: "power3.out",
+              delay: 0.1,
+            },
           );
         if (metas)
           gsap.fromTo(
             metas,
             { opacity: 0, y: 16 },
-            { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: "power2.out", delay: 0.45 }
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.5,
+              stagger: 0.08,
+              ease: "power2.out",
+              delay: 0.45,
+            },
           );
       }
     } else {
@@ -76,14 +89,23 @@ export default function Nav() {
           hidden ? "-translate-y-full" : "translate-y-0"
         } ${scrolled ? "border-b border-sand/10 bg-ink/85 backdrop-blur-md" : "bg-transparent"}`}
       >
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-4 sm:px-8">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-4 sm:px-8">
           <button
-            onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" })}
-            className="flex items-center gap-3 text-left"
+            onClick={() =>
+              window.scrollTo({
+                top: 0,
+                behavior: prefersReducedMotion() ? "auto" : "smooth",
+              })
+            }
+            className="flex items-center gap-2 text-left sm:gap-3"
             aria-label="Back to top"
           >
-            <span className="grid h-10 w-10 place-items-center border border-brass/60 bg-ink/60">
-              <svg viewBox="0 0 64 64" className="h-5 w-5" aria-hidden="true">
+            <span className="grid h-9 w-9 place-items-center border border-brass/60 bg-ink/60 sm:h-10 sm:w-10">
+              <svg
+                viewBox="0 0 64 64"
+                className="h-4 w-4 sm:h-5 sm:w-5"
+                aria-hidden="true"
+              >
                 <path
                   d="M14 46V20l18 16 18-16v26"
                   fill="none"
@@ -95,16 +117,19 @@ export default function Nav() {
               </svg>
             </span>
             <span className="leading-none">
-              <span className="font-display block text-lg tracking-[0.08em] text-sand">
+              <span className="font-display block text-base tracking-[0.08em] text-sand sm:text-lg">
                 MANZIL<span className="text-brass"> JAMIL</span>
               </span>
-              <span className="mt-1 block text-[9px] font-semibold tracking-[0.34em] text-smoke uppercase">
+              <span className="mt-1 hidden text-[9px] font-semibold tracking-[0.34em] text-smoke uppercase sm:block">
                 Technical Services
               </span>
             </span>
           </button>
 
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+          <nav
+            className="hidden items-center gap-7 lg:flex"
+            aria-label="Primary"
+          >
             {NAV_LINKS.map((l) => (
               <a
                 key={l.href}
@@ -128,7 +153,12 @@ export default function Nav() {
               rel="noreferrer"
               className="hidden items-center gap-2 bg-brass px-5 py-2.5 text-[13px] font-semibold tracking-wide text-ink transition-colors duration-300 hover:bg-brasslight sm:flex"
             >
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                className="h-4 w-4"
+                fill="none"
+                aria-hidden="true"
+              >
                 <path
                   d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z"
                   stroke="currentColor"
@@ -157,14 +187,19 @@ export default function Nav() {
             </button>
           </div>
         </div>
-        <div ref={barRef} className="absolute bottom-[-1px] left-0 h-[2px] w-0 bg-brass" />
+        <div
+          ref={barRef}
+          className="absolute bottom-[-1px] left-0 h-[2px] w-0 bg-brass"
+        />
       </header>
 
       {/* mobile overlay */}
       <div
         ref={overlayRef}
         className={`fixed inset-0 z-40 flex flex-col justify-between bg-ink px-6 pb-8 pt-28 transition-all duration-500 lg:hidden ${
-          open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+          open
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0"
         }`}
         aria-hidden={!open}
       >
