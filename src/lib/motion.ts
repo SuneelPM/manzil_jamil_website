@@ -1,8 +1,28 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
+import { CustomEase } from "gsap/CustomEase";
 
-gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, CustomEase);
+
+/* ------------------------------------------------------------------ *
+ *  Easing signature
+ *
+ *  GSAP's stock power2/3/4 curves are what every template uses, and
+ *  they are the reason generic motion reads as generic. These three are
+ *  the house curves — a fast, decisive attack with a long settle. Used
+ *  consistently they give the whole site one hand.
+ * ------------------------------------------------------------------ */
+
+/** Primary. Quick departure, long glide out. For reveals and entrances. */
+export const EASE = CustomEase.create("mj", "M0,0 C0.16,1 0.3,1 1,1");
+
+/** Weightier. A touch of resistance up front — for large masses: hero
+ *  lines, full-bleed panels, the preloader curtain. */
+export const EASE_HEAVY = CustomEase.create("mjHeavy", "M0,0 C0.62,0.05 0.01,0.99 1,1");
+
+/** Snappy. For hovers and small UI that must feel instant. */
+export const EASE_SNAP = CustomEase.create("mjSnap", "M0,0 C0.2,0.9 0.25,1 1,1");
 
 export { gsap, ScrollTrigger };
 
@@ -56,10 +76,16 @@ export function scrollToId(id: string) {
     (el as HTMLElement).scrollIntoView();
     return;
   }
-  gsap.to(window, {
-    scrollTo: { y: el as Element, offsetY: 64 },
-    duration: 1.15,
-    ease: "power3.inOut",
-    overwrite: "auto",
+  // Route through Lenis when it owns the scroll position; two systems
+  // animating scrollTop at once fight and produce a stutter.
+  // Imported lazily to keep motion.ts free of a circular dependency.
+  import("./smoothScroll").then(({ smoothScrollTo }) => {
+    if (smoothScrollTo(id)) return;
+    gsap.to(window, {
+      scrollTo: { y: el as Element, offsetY: 64 },
+      duration: 1.15,
+      ease: EASE_HEAVY,
+      overwrite: "auto",
+    });
   });
 }

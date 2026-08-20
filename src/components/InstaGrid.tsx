@@ -74,9 +74,10 @@ export default function InstaGrid() {
                 src={post.img}
                 alt={`Instagram post — ${post.caption}`}
                 loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07]"
               />
-              <div className="absolute inset-0 flex flex-col justify-between bg-ink/70 p-4 opacity-0 backdrop-blur-[2px] transition-opacity duration-400 group-hover:opacity-100">
+              <div data-theme="dark" className="absolute inset-0 flex flex-col justify-between bg-ink/70 p-4 opacity-0 backdrop-blur-[2px] transition-opacity duration-400 group-hover:opacity-100">
                 <span className="flex items-center gap-2 text-[12px] font-bold text-bone">
                   <svg viewBox="0 0 24 24" className="h-4 w-4 text-brass" fill="currentColor" aria-hidden="true">
                     <path d="M12 20.7 4.7 13a4.8 4.8 0 0 1 0-6.8 4.6 4.6 0 0 1 6.6 0l.7.7.7-.7a4.6 4.6 0 0 1 6.6 0 4.8 4.8 0 0 1 0 6.8L12 20.7Z" />

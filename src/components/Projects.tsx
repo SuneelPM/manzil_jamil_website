@@ -90,11 +90,15 @@ export default function Projects() {
               data-cursor="VIEW"
               className="group block w-[80vw] shrink-0 snap-center sm:w-[56vw] md:w-[40vw] lg:w-[32vw]"
             >
-              <div className="relative aspect-[4/5] overflow-hidden bg-bark">
+              <div
+                data-theme="dark"
+                className="relative aspect-[4/5] overflow-hidden bg-bark"
+              >
                 <img
                   src={p.img}
                   alt={`${p.title} — ${p.category} in ${p.location}`}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-ink/15 opacity-70 transition-opacity duration-500 group-hover:opacity-90" />

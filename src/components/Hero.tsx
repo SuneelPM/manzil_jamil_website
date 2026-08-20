@@ -90,13 +90,18 @@ export default function Hero({ active }: { active: boolean }) {
     <section
       ref={sectionRef}
       id="top"
-      className="relative flex min-h-svh flex-col overflow-hidden"
+      data-theme="dark"
+      className="relative flex min-h-svh flex-col overflow-hidden bg-ink"
     >
       <div className="absolute inset-0">
         <img
           ref={imgRef}
           src={IMG.hero}
           alt="Warm double-height living room finished by Manzil Jamil Technical Services"
+          width={1920}
+          height={1080}
+          fetchPriority="high"
+          decoding="async"
           className="h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/70" />

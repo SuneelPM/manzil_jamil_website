@@ -51,16 +51,20 @@ export default function About() {
             <span className="absolute -left-3 -top-3 hidden h-full w-full border border-brass/40 sm:block" />
             <div
               data-parallax-wrap
+              data-wipe="up"
               className="relative aspect-[4/5] overflow-hidden bg-bark"
             >
               <img
                 src={IMG.craft}
                 alt="Craftsman fitting walnut wall panelling on a Manzil Jamil site"
+                width={1024}
+                height={1280}
                 className="h-full w-full scale-110 object-cover"
                 data-parallax="9"
                 loading="lazy"
+                decoding="async"
               />
-              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-ink/80 px-4 py-3 backdrop-blur-sm">
+              <div data-theme="dark" className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-ink/80 px-4 py-3 backdrop-blur-sm">
                 <span className="text-[11px] font-semibold tracking-[0.22em] text-sand/80 uppercase">
                   On-site joinery
                 </span>
@@ -114,7 +118,10 @@ export default function About() {
           </div>
 
           {/* stats */}
-          <div className="mt-12 grid grid-cols-2 gap-px border border-sand/12 bg-sand/12 sm:grid-cols-4">
+          <div
+            data-stagger="0.09"
+            className="mt-12 grid grid-cols-2 gap-px border border-sand/12 bg-sand/12 sm:grid-cols-4"
+          >
             {STATS.map((s, i) => (
               <div key={s.label} className="reveal bg-ink px-5 py-6" data-delay={String(i * 0.08)}>
                 <div className="font-display text-4xl text-brass sm:text-5xl">

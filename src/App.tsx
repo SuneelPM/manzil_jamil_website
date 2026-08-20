@@ -12,21 +12,29 @@ import Testimonials from "./components/Testimonials";
 import InstaGrid from "./components/InstaGrid";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import ScrollProgress from "./components/ScrollProgress";
 import { MARQUEE_A, MARQUEE_B } from "./data";
 import { ScrollTrigger } from "./lib/motion";
+import { initSmoothScroll, setScrollLocked } from "./lib/smoothScroll";
 
 export default function App() {
   const [ready, setReady] = useState(false);
 
   const handleDone = useCallback(() => setReady(true), []);
 
+  // Smooth scroll owns the scroll position for the whole session, so it is
+  // created once here rather than per-section.
+  useEffect(() => initSmoothScroll(), []);
+
   // lock scroll behind the preloader
   useEffect(() => {
     if (!ready) {
       document.body.style.overflow = "hidden";
+      setScrollLocked(true);
       return;
     }
     document.body.style.overflow = "";
+    setScrollLocked(false);
     const t = window.setTimeout(() => ScrollTrigger.refresh(), 120);
     return () => window.clearTimeout(t);
   }, [ready]);
@@ -41,6 +49,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-ink text-sand">
       <div className="noise-overlay" aria-hidden="true" />
+      <ScrollProgress />
       <Cursor />
       {!ready && <Preloader onDone={handleDone} />}
       <Nav />
