@@ -19,6 +19,13 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314110C'/%3E%3Cpath d='M14 46V20l18 16 18-16v26' fill='none' stroke='%23C9A24B' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
     />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -26,14 +33,40 @@
       rel="stylesheet"
     />
     <style>
+      html {
+        background-color: #14110c;
+        color: #e7dcc3;
+      }
+      html[data-theme="light"] {
+        background-color: #fbfaf8;
+        color: #33302a;
+      }
       html,
       body {
         margin: 0;
         padding: 0;
-        background-color: #14110c;
-        color: #e7dcc3;
+      }
+      body {
+        background-color: inherit;
+        color: inherit;
       }
     </style>
+    <script>
+      // Runs before first paint so a returning visitor who chose light mode
+      // never sees a dark flash. Kept inline and dependency-free on purpose —
+      // anything deferred to the bundle is already too late.
+      (function () {
+        try {
+          var t = localStorage.getItem("mj-theme");
+          if (t !== "light" && t !== "dark") t = "dark";
+          document.documentElement.dataset.theme = t;
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", t === "light" ? "#fbfaf8" : "#14110c");
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

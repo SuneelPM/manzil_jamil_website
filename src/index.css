@@ -13,9 +13,95 @@
   --color-olivedeep: #40452f;
   --color-smoke: #9a8f7b;
 
+  /* Fixed tokens — never flip with the theme.
+     Used wherever content sits on top of photography: the photo does not
+     change between themes, so its scrim and the text on it must not either. */
+  --color-scrim: #14110c;
+  --color-onscrim: #e7dcc3;
+
   --font-display: "Anton", "Arial Narrow", sans-serif;
   --font-body: "Instrument Sans", "Segoe UI", sans-serif;
   --font-accent: "Fraunces", Georgia, serif;
+}
+
+/* ------------------------------------------------------------------ *
+ *  Theming
+ *
+ *  Every surface in this design is defined as a PAIR — bg-ink/text-sand,
+ *  bg-sand/text-ink, bg-brass/text-ink. So the light theme is not a
+ *  repaint, it is a relational inversion: swap what each token resolves
+ *  to and the entire composition inverts coherently, including the
+ *  deliberate light interludes (Process, Testimonials) which become the
+ *  dark interludes instead.
+ *
+ *  These selectors are attribute-based rather than :root-only, so any
+ *  subtree can opt into a theme with data-theme="…". That is how the
+ *  hero and the photo overlays stay dark in both themes.
+ * ------------------------------------------------------------------ */
+
+[data-theme="light"] {
+  /* grounds — lightest to most raised */
+  --color-ink: #fbfaf8;
+  --color-coal: #f6f3ee;
+  --color-bark: #f2efe9;
+  --color-umber: #e9e4da;
+
+  /* content — sand is body copy, bone is the strongest */
+  --color-sand: #33302a;
+  --color-bone: #16140f;
+  --color-smoke: #6f6858;
+
+  /* Accent — darkened until it clears WCAG AA on the near-white ground.
+     Brass at its dark-theme value measures 3.84:1 here, which fails the
+     4.5:1 body-text threshold; it is used for 11px uppercase labels, so
+     large-text allowances do not apply. These values measure:
+       brass      #8a6b28 on #fbfaf8 → 4.77:1  (AA body text)
+       brasslight #6e5620 on #fbfaf8 → 6.66:1  (AA, emphasis + hover)
+     Note brasslight is DARKER than brass in this theme: "light" means
+     higher emphasis, and on a pale ground emphasis reads darker. */
+  --color-brass: #8a6b28;
+  --color-brasslight: #6e5620;
+
+  --color-olive: #6f7559;
+  --color-olivedeep: #b9bfa4;
+}
+
+[data-theme="dark"] {
+  --color-ink: #14110c;
+  --color-coal: #1c1710;
+  --color-bark: #2a2216;
+  --color-umber: #3a2f1e;
+
+  --color-sand: #e7dcc3;
+  --color-bone: #f2eadb;
+  --color-smoke: #9a8f7b;
+
+  --color-brass: #c9a24b;
+  --color-brasslight: #e6c87e;
+
+  --color-olive: #7a8062;
+  --color-olivedeep: #40452f;
+}
+
+/* Colour-scheme hint so form controls, scrollbars and the caret follow. */
+:root,
+[data-theme="dark"] { color-scheme: dark; }
+[data-theme="light"] { color-scheme: light; }
+
+/* Theme transition — skipped for anyone who asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition:
+      background-color 320ms ease,
+      border-color 320ms ease,
+      color 320ms ease,
+      fill 320ms ease,
+      stroke 320ms ease !important;
+    transition-delay: 0ms !important;
+  }
 }
 
 html {
@@ -72,16 +158,56 @@ textarea {
   background: #c9a24b;
 }
 
-/* ---------- custom cursor (fine pointers only) ---------- */
-@media (pointer: fine) {
-  body,
-  a,
-  button,
-  [role="button"] {
-    cursor: none;
+/* ---------- nav theme handoff -------------------------------------- *
+ *  The bar swaps its token set as it leaves the hero. Its background
+ *  fades over 500ms, so colours must fade with it — snapping the text
+ *  while the background is still translucent leaves charcoal type on the
+ *  dark hero for a few frames, which reads as a flicker.
+ *
+ *  This also sets the hover speed for everything in the bar. 400ms is
+ *  slower than a typical hover on purpose: it matches the handoff and
+ *  suits the pace of the rest of the site.
+ * ------------------------------------------------------------------- */
+.mj-nav,
+.mj-nav *:not(svg):not(path) {
+  transition:
+    color 400ms ease,
+    border-color 400ms ease,
+    background-color 400ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mj-nav,
+  .mj-nav *:not(svg):not(path) {
+    transition: none;
   }
 }
+
+/* ---------- custom cursor ----------------------------------------- *
+ *  The native cursor is hidden ONLY while the replacement is provably
+ *  running. Cursor.tsx adds .has-custom-cursor to <html> after it has
+ *  mounted and passed its own guards, and removes it on unmount.
+ *
+ *  Do not hoist these rules back up to a bare `@media (pointer: fine)`.
+ *  The component bails out on prefers-reduced-motion and on coarse
+ *  pointers, so a media query alone hides the real cursor in cases where
+ *  nothing draws a fake one — leaving the visitor with no pointer at all.
+ *  The class is the handshake that keeps the two in agreement.
+ * ------------------------------------------------------------------- */
+html.has-custom-cursor body,
+html.has-custom-cursor a,
+html.has-custom-cursor button,
+html.has-custom-cursor [role="button"] {
+  cursor: none;
+}
+
+/* Belt and braces: never draw the fake cursor where it cannot be aimed. */
 @media (pointer: coarse) {
+  .mj-cursor {
+    display: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
   .mj-cursor {
     display: none !important;
   }
