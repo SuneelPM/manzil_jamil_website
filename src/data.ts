@@ -1,11 +1,11 @@
 export const IMG = {
-  hero: "https://image.qwenlm.ai/generated-images/a826b436-970f-4a1b-88d4-62f4ab1dd979/_result.png",
-  majlis: "https://image.qwenlm.ai/generated-images/0093ebc8-de9b-4787-8805-d6813b0540ce/_result.png",
-  kitchen: "https://image.qwenlm.ai/generated-images/093a32a9-eda7-4fc0-be75-0ab8934d21d1/_result.png",
-  wardrobe: "https://image.qwenlm.ai/generated-images/6a5d92cd-ba09-4d36-8e65-a7138ecdb1b8/_result.png",
-  bath: "https://image.qwenlm.ai/generated-images/c3ac8ada-d5e4-4121-9761-15221e21b717/_result.png",
-  craft: "https://image.qwenlm.ai/generated-images/c9f51972-77de-4a72-a052-2e2481ad7421/_result.png",
-  villa: "https://image.qwenlm.ai/generated-images/a4924ae0-b6fd-4f1e-8771-e7fd10f7f750/_result.png",
+  hero: "/images/hero.webp",
+  majlis: "/images/majlis.webp",
+  kitchen: "/images/kitchen.webp",
+  wardrobe: "/images/wardrobe.webp",
+  bath: "/images/bath.webp",
+  craft: "/images/craft.webp",
+  villa: "/images/villa.webp",
 };
 
 export const CONTACT = {
